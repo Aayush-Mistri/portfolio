@@ -136,9 +136,21 @@ export default function Home() {
         <div className={styles.contactRow}>
           <div className={styles.emailButtons}>
             {["aayushhmistri@gmail.com", "aayushkmistri@proton.me"].map((email) => (
-              <button key={email} onClick={() => copyEmail(email)} className={styles.emailButton}>
-                <Mail size={17} /> {copied === email ? "Email copied" : email} {copied === email ? <Check size={17} /> : <Copy size={16} />}
-              </button>
+              <div key={email} className={styles.emailItem}>
+                <button onClick={() => copyEmail(email)} className={styles.emailButton}>
+                  <Mail size={17} /> {copied === email ? "Email copied" : email} {copied === email ? <Check size={17} /> : <Copy size={16} />}
+                </button>
+                <a
+                  className={styles.emailExternal}
+                  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&body=${encodeURIComponent("you are hired!")}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Open Gmail compose for ${email}`}
+                  title="Open Gmail compose"
+                >
+                  <ArrowUpRight size={17} />
+                </a>
+              </div>
             ))}
           </div>
           <div className={styles.socials}>
