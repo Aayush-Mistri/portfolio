@@ -154,6 +154,7 @@ export default function Home() {
             ))}
           </div>
           <div className={styles.socials}>
+            
             <a href="https://github.com/Aayush-Mistri" target="_blank" rel="noreferrer"><GithubIcon /> GitHub</a>
             <a href="https://linkedin.com/in/aayush-mistri-9ba79334a" target="_blank" rel="noreferrer"><LinkedinIcon /> LinkedIn</a>
           </div>
