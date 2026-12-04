@@ -214,8 +214,7 @@
   padding-top: 0.75rem;
 }
 
-.detailGrid span,
-.blogLink > span {
+.detailGrid span {
   color: var(--accent-bright);
   letter-spacing: 0.1em;
   font-size: 0.65rem;
@@ -226,58 +225,6 @@
   color: var(--muted);
   line-height: 1.5;
   font-size: 0.85rem;
-}
-
-/* ── Writing ──────────────────────────────────────────────── */
-
-.journal {
-  padding-bottom: 8rem;
-}
-
-.blogs {
-  margin-left: 33.333%;
-  border-top: 1px solid var(--line);
-}
-
-.blogLink {
-  display: grid;
-  grid-template-columns: 7rem 1fr auto;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.25rem 0;
-  border-bottom: 1px solid var(--line);
-  color: var(--fg);
-  text-decoration: none;
-  transition: color 0.2s ease, padding 0.2s ease;
-}
-
-.blogLink:hover {
-  color: var(--accent-bright);
-  padding-left: 0.5rem;
-}
-
-.blogLink h3 {
-  font-size: 1.1rem;
-  font-weight: 600;
-}
-
-.empty {
-  color: var(--muted);
-  padding: 1rem 0;
-}
-
-.textLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  margin: 1.5rem 0 0 33.333%;
-  color: var(--fg);
-  font-size: 0.82rem;
-  text-decoration: none;
-}
-
-.textLink:hover {
-  color: var(--accent-bright);
 }
 
 /* ── Footer ───────────────────────────────────────────────── */
@@ -425,12 +372,7 @@
   .sectionHeading { display: block; }
   .sectionHeading .eyebrow { margin-bottom: 1rem; }
   .sectionHeading h2 { margin-bottom: 1.2rem; }
-  .aboutContent,
-  .blogs { margin-left: 0; }
-  .aboutContent { grid-template-columns: 1fr; gap: 2rem; }
-  .blogLink { grid-template-columns: 1fr auto; }
-  .blogLink > span { grid-column: 1 / -1; }
-  .textLink { margin-left: 0; }
+  .aboutContent { margin-left: 0; grid-template-columns: 1fr; gap: 2rem; }
   .footerInner { padding: 4.5rem 0 2rem; }
   .footer { min-height: 82svh; }
   .contactPanel { border-radius: 20px; }

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import styles from "./page.module.css";
 import FluidGlass from "../components/FluidGlass";
@@ -13,13 +12,6 @@ import Grainient from "../components/Grainient";
 import GhostCursor from "../components/GhostCursor";
 import ShinyText from "../components/ShinyText";
 import Reveal from "../components/Reveal";
-
-interface BlogPreviewData {
-  title: string;
-  slug: string;
-  excerpt: string;
-  createdAt: string;
-}
 
 const projects = [
   {
@@ -63,7 +55,6 @@ const navItems = [
   { label: "Home", href: "#top" },
   { label: "Work", href: "#work" },
   { label: "About", href: "#about" },
-  { label: "Writing", href: "#journal" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -78,7 +69,6 @@ const workItems = projects.map((project) => ({
 
 export default function Home() {
   const [copied, setCopied] = useState<string | null>(null);
-  const [blogs, setBlogs] = useState<BlogPreviewData[]>([]);
   const [compact, setCompact] = useState(false);
   const contactRef = useRef<HTMLDivElement>(null);
 
@@ -88,13 +78,6 @@ export default function Home() {
     sync();
     query.addEventListener("change", sync);
     return () => query.removeEventListener("change", sync);
-  }, []);
-
-  useEffect(() => {
-    fetch("/api/blogs")
-      .then((response) => response.ok ? response.json() : [])
-      .then(setBlogs)
-      .catch(() => setBlogs([]));
   }, []);
 
   const copyEmail = async (email: string) => {
@@ -211,28 +194,6 @@ export default function Home() {
               <div><span>LOCATION</span><p>Ahmedabad, India</p></div>
             </div>
           </div>
-        </Reveal>
-      </section>
-
-      <section className={`${styles.section} ${styles.journal}`} id="journal">
-        <Reveal>
-          <div className={styles.sectionHeading}>
-            <p className={styles.eyebrow}><ShinyText text="WRITING" speed={6} /></p>
-            <h2>Notes from the build.</h2>
-          </div>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <div className={styles.blogs}>
-            {blogs.slice(0, 3).map((blog) => (
-              <Link href={`/blog/${blog.slug}`} className={styles.blogLink} key={blog.slug}>
-                <span>{new Date(blog.createdAt).toLocaleDateString("en-US", { month: "short", year: "numeric" })}</span>
-                <h3>{blog.title}</h3>
-                <ArrowUpRight size={18} />
-              </Link>
-            ))}
-            {!blogs.length && <p className={styles.empty}>Writing in progress. Check back soon.</p>}
-          </div>
-          <Link href="/blog" className={styles.textLink}>View all writing <ArrowUpRight size={16} /></Link>
         </Reveal>
       </section>
 
