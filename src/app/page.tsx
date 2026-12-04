@@ -123,33 +123,17 @@ export default function Home() {
 
       <header className={styles.hero} id="top">
         <div className={styles.heroPrism} aria-hidden="true">
-          {compact ? (
-            <Grainient
-              colors={["#0a0a0a", "#141416", "#1e1e22", "#2c2c32"]}
-              type="radial"
-              flow={1.1}
-              scale={1.4}
-              speed={0.35}
-              silk={0.3}
-              grainAmount={0.05}
-              contrast={0.9}
-              saturation={0}
-              interactive={false}
-              clickSwirl={false}
-            />
-          ) : (
-            <Prism
-              animationType="rotate"
-              timeScale={0.25}
-              glow={1.15}
-              scale={4}
-              height={4.2}
-              baseWidth={6}
-              noise={0.02}
-              resolution={0.5}
-              interactive={false}
-            />
-          )}
+          <Prism
+            animationType="rotate"
+            timeScale={0.25}
+            glow={1.15}
+            scale={4}
+            height={4.2}
+            baseWidth={6}
+            noise={0.02}
+            resolution={0.5}
+            interactive={false}
+          />
         </div>
         <div className={styles.heroGlass}>
           <FluidGlass
@@ -254,18 +238,34 @@ export default function Home() {
 
       <footer className={styles.footer} id="contact">
         <div className={styles.laserStage} aria-hidden="true">
-          <LaserFlow
-            surfaceRef={contactRef}
-            beamPosition={0.42}
-            color="#cfe0ff"
-            intensity={1.9}
-            beamWidth={1.6}
-            flare={1.7}
-            spread={1.6}
-            spill={1.1}
-            fog={0.28}
-            dust={1.5}
-          />
+          {compact ? (
+            <Grainient
+              colors={["#0a0a0a", "#141416", "#1e1e22", "#2c2c32"]}
+              type="radial"
+              flow={1.1}
+              scale={1.4}
+              speed={0.35}
+              silk={0.3}
+              grainAmount={0.05}
+              contrast={0.9}
+              saturation={0}
+              interactive={false}
+              clickSwirl={false}
+            />
+          ) : (
+            <LaserFlow
+              surfaceRef={contactRef}
+              beamPosition={0.42}
+              color="#cfe0ff"
+              intensity={1.9}
+              beamWidth={1.6}
+              flare={1.7}
+              spread={1.6}
+              spill={1.1}
+              fog={0.28}
+              dust={1.5}
+            />
+          )}
         </div>
         <div className={styles.footerInner}>
           <div className={styles.contactPanel} ref={contactRef}>
