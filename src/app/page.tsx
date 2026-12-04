@@ -5,6 +5,9 @@ import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import styles from "./page.module.css";
 import ProjectCard from "../components/ProjectCard";
+import FluidGlass from "../components/FluidGlass";
+import ShinyText from "../components/ShinyText";
+import Reveal from "../components/Reveal";
 
 interface BlogPreviewData {
   title: string;
@@ -14,6 +17,14 @@ interface BlogPreviewData {
 }
 
 const projects = [
+  {
+    title: "R2R",
+    imageSrc: "/r2r.png",
+    description: "A personal finance tracker that stays out of your way — accounts, budgets and trends kept current, behind a password and a PIN.",
+    tags: ["React 19", "Express", "MongoDB", "PWA"],
+    liveLink: "https://r2r.aayushmistri.space",
+    githubLink: "https://github.com/Aayush-Mistri/R2R",
+  },
   {
     title: "Celestial AI",
     imageSrc: "/celestial.png",
@@ -70,95 +81,140 @@ export default function Home() {
   return (
     <main className={styles.page}>
       <nav className={styles.nav} aria-label="Primary navigation">
-        <a href="#top" className={styles.wordmark}>AAYUSH MISTRI<span>.</span></a>
-        <div className={styles.navLinks}>
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
+        <div className={styles.navInner}>
+          <a href="#top" className={styles.wordmark}>
+            <span className={styles.mark} aria-hidden="true">AM</span>
+            <span className={styles.wordmarkText}>Aayush Mistri</span>
+          </a>
+          <div className={styles.navLinks}>
+            <a href="#work">Work</a>
+            <a href="#about">About</a>
+            <a href="#journal">Writing</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <a href="#contact" className={styles.status}>
+            <span className={styles.statusDot} aria-hidden="true" />
+            Available for work
+          </a>
         </div>
       </nav>
 
-      <section className={styles.hero} id="top">
-        <p className={styles.eyebrow}>AI ENGINEER · BACKEND DEVELOPER</p>
-        <h1>I build intelligent products with <em>clarity.</em></h1>
-        <div className={styles.heroBottom}>
-          <p>Turning ambitious AI ideas into reliable, useful products — from the systems beneath them to the experience people see.</p>
-          <a className={styles.primaryButton} href="#work">Explore selected work <ArrowDownRight size={18} /></a>
+      <header className={styles.hero} id="top">
+        <div className={styles.heroMeta}>
+          <span>AI Engineer / Backend Developer</span>
+          <span>Ahmedabad, IN</span>
         </div>
-      </section>
+        <div className={styles.heroStage}>
+          <FluidGlass
+            text="Look closer."
+            shape="lens"
+            size={220}
+            refraction={0.95}
+            dispersion={0.4}
+            interaction="follow"
+            smoothness={0.3}
+          />
+        </div>
+        <div className={styles.heroFoot}>
+          <p>
+            I turn ambitious AI ideas into reliable products — from the systems underneath to the
+            experience on top.
+          </p>
+          <a className={styles.primaryButton} href="#work">
+            Explore selected work <ArrowDownRight size={18} />
+          </a>
+        </div>
+      </header>
 
       <section className={styles.section} id="work">
-        <div className={styles.sectionHeading}>
-          <p className={styles.eyebrow}>SELECTED WORK</p>
-          <h2>Projects made to be used.</h2>
-        </div>
+        <Reveal>
+          <div className={styles.sectionHeading}>
+            <p className={styles.eyebrow}><ShinyText text="SELECTED WORK" speed={6} /></p>
+            <h2>Projects made to be used.</h2>
+          </div>
+        </Reveal>
         <div className={styles.projectsGrid}>
-          {projects.map((project, index) => <ProjectCard key={project.title} index={String(index + 1).padStart(2, "0")} {...project} />)}
+          {projects.map((project, index) => (
+            <Reveal key={project.title} delay={(index % 2) * 0.08}>
+              <ProjectCard index={String(index + 1).padStart(2, "0")} {...project} />
+            </Reveal>
+          ))}
         </div>
       </section>
 
       <section className={`${styles.section} ${styles.about}`} id="about">
-        <div className={styles.sectionHeading}>
-          <p className={styles.eyebrow}>ABOUT</p>
-          <h2>Systems-minded by default.</h2>
-        </div>
-        <div className={styles.aboutContent}>
-          <p className={styles.lead}>I’m an AI engineer with a backend foundation. I care about the unglamorous parts that make products dependable: sensible architecture, useful retrieval, clear interfaces, and practical decisions.</p>
-          <div className={styles.detailGrid}>
-            <div><span>FOCUS</span><p>LLMs, RAG, backend systems, product engineering</p></div>
-            <div><span>TOOLKIT</span><p>Python, TypeScript, LangChain, Node.js, MongoDB, SQL</p></div>
-            <div><span>LOCATION</span><p>Ahmedabad, India</p></div>
+        <Reveal>
+          <div className={styles.sectionHeading}>
+            <p className={styles.eyebrow}><ShinyText text="ABOUT" speed={6} /></p>
+            <h2>Systems-minded by default.</h2>
           </div>
-        </div>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <div className={styles.aboutContent}>
+            <p className={styles.lead}>I’m an AI engineer with a backend foundation. I care about the unglamorous parts that make products dependable: sensible architecture, useful retrieval, clear interfaces, and practical decisions.</p>
+            <div className={styles.detailGrid}>
+              <div><span>FOCUS</span><p>LLMs, RAG, backend systems, product engineering</p></div>
+              <div><span>TOOLKIT</span><p>Python, TypeScript, LangChain, Node.js, MongoDB, SQL</p></div>
+              <div><span>LOCATION</span><p>Ahmedabad, India</p></div>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
-      <section className={`${styles.section} ${styles.journal}`}>
-        <div className={styles.sectionHeading}>
-          <p className={styles.eyebrow}>WRITING</p>
-          <h2>Notes from the build.</h2>
-        </div>
-        <div className={styles.blogs}>
-          {blogs.slice(0, 3).map((blog) => (
-            <Link href={`/blog/${blog.slug}`} className={styles.blogLink} key={blog.slug}>
-              <span>{new Date(blog.createdAt).toLocaleDateString("en-US", { month: "short", year: "numeric" })}</span>
-              <h3>{blog.title}</h3>
-              <ArrowUpRight size={18} />
-            </Link>
-          ))}
-          {!blogs.length && <p className={styles.empty}>Writing in progress. Check back soon.</p>}
-        </div>
-        <Link href="/blog" className={styles.textLink}>View all writing <ArrowUpRight size={16} /></Link>
+      <section className={`${styles.section} ${styles.journal}`} id="journal">
+        <Reveal>
+          <div className={styles.sectionHeading}>
+            <p className={styles.eyebrow}><ShinyText text="WRITING" speed={6} /></p>
+            <h2>Notes from the build.</h2>
+          </div>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <div className={styles.blogs}>
+            {blogs.slice(0, 3).map((blog) => (
+              <Link href={`/blog/${blog.slug}`} className={styles.blogLink} key={blog.slug}>
+                <span>{new Date(blog.createdAt).toLocaleDateString("en-US", { month: "short", year: "numeric" })}</span>
+                <h3>{blog.title}</h3>
+                <ArrowUpRight size={18} />
+              </Link>
+            ))}
+            {!blogs.length && <p className={styles.empty}>Writing in progress. Check back soon.</p>}
+          </div>
+          <Link href="/blog" className={styles.textLink}>View all writing <ArrowUpRight size={16} /></Link>
+        </Reveal>
       </section>
 
       <footer className={styles.footer} id="contact">
-        <p className={styles.eyebrow}>GET IN TOUCH</p>
-        <h2>Let’s make something <em>worth using.</em></h2>
-        <div className={styles.contactRow}>
-          <div className={styles.emailButtons}>
-            {["aayushhmistri@gmail.com", "aayushkmistri@proton.me"].map((email) => (
-              <div key={email} className={styles.emailItem}>
-                <button onClick={() => copyEmail(email)} className={styles.emailButton}>
-                  <Mail size={17} /> {copied === email ? "Email copied" : email} {copied === email ? <Check size={17} /> : <Copy size={16} />}
-                </button>
-                <a
-                  className={styles.emailExternal}
-                  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&body=${encodeURIComponent("you are hired!")}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Open Gmail compose for ${email}`}
-                  title="Open Gmail compose"
-                >
-                  <ArrowUpRight size={17} />
-                </a>
-              </div>
-            ))}
+        <Reveal>
+          <p className={styles.eyebrow}><ShinyText text="GET IN TOUCH" speed={6} /></p>
+          <h2>Let’s make something <em>worth using.</em></h2>
+        </Reveal>
+        <Reveal delay={0.12}>
+          <div className={styles.contactRow}>
+            <div className={styles.emailButtons}>
+              {["aayushhmistri@gmail.com", "aayushkmistri@proton.me"].map((email) => (
+                <div key={email} className={styles.emailItem}>
+                  <button onClick={() => copyEmail(email)} className={styles.emailButton}>
+                    <Mail size={17} /> {copied === email ? "Email copied" : email} {copied === email ? <Check size={17} /> : <Copy size={16} />}
+                  </button>
+                  <a
+                    className={styles.emailExternal}
+                    href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&body=${encodeURIComponent("you are hired!")}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Open Gmail compose for ${email}`}
+                    title="Open Gmail compose"
+                  >
+                    <ArrowUpRight size={17} />
+                  </a>
+                </div>
+              ))}
+            </div>
+            <div className={styles.socials}>
+              <a href="https://github.com/Aayush-Mistri" target="_blank" rel="noreferrer"><GithubIcon /> GitHub</a>
+              <a href="https://linkedin.com/in/aayush-mistri-9ba79334a" target="_blank" rel="noreferrer"><LinkedinIcon /> LinkedIn</a>
+            </div>
           </div>
-          <div className={styles.socials}>
-            
-            <a href="https://github.com/Aayush-Mistri" target="_blank" rel="noreferrer"><GithubIcon /> GitHub</a>
-            <a href="https://linkedin.com/in/aayush-mistri-9ba79334a" target="_blank" rel="noreferrer"><LinkedinIcon /> LinkedIn</a>
-          </div>
-        </div>
+        </Reveal>
         <p className={styles.copyright}>© {new Date().getFullYear()} Aayush Mistri</p>
       </footer>
     </main>

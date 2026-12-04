@@ -1,0 +1,52 @@
+.toggle {
+  position: relative;
+  width: 2.4rem;
+  height: 2.4rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color .2s ease, border-color .2s ease, background-color .2s ease;
+}
+
+.toggle:hover {
+  color: var(--accent-bright);
+  border-color: var(--accent-bright);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 3px;
+}
+
+.icon {
+  position: absolute;
+  transition: opacity .3s ease, transform .45s cubic-bezier(.22, 1, .36, 1);
+}
+
+.moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.sun {
+  opacity: 0;
+  transform: rotate(90deg) scale(.55);
+}
+
+:global([data-theme="light"]) .moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(.55);
+}
+
+:global([data-theme="light"]) .sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon { transition: none; }
+}

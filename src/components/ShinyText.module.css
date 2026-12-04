@@ -1,0 +1,31 @@
+.shiny {
+  display: inline-block;
+  color: var(--fg);
+  background-image: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0.42) 38%,
+    var(--shiny-highlight) 50%,
+    rgba(255, 255, 255, 0.42) 62%
+  );
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 5s linear infinite;
+}
+
+@keyframes shine {
+  from { background-position: 160% 0; }
+  to { background-position: -60% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shiny { animation: none; }
+}
+
+@media (forced-colors: active) {
+  .shiny {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}

@@ -1,0 +1,27 @@
+.spotlightCard {
+  position: relative;
+  isolation: isolate;
+}
+
+.spotlightCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    26rem circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--glow),
+    transparent 68%
+  );
+  transition: opacity .35s ease;
+}
+
+.spotlightCard:hover::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlightCard::before { transition: none; }
+}

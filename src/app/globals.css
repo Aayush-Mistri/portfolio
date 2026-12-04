@@ -1,2 +1,34 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
-* { box-sizing: border-box; } html { scroll-behavior: smooth; background: #121110; } body { margin: 0; background: #121110; font-family: 'Manrope', Arial, sans-serif; } button, input, textarea { font: inherit; } ::selection { background: #a31621; color: #fff; }
+
+:root {
+  --bg: #0a0a0a;
+  --fg: #f7f7f7;
+  --muted: #8c8c8c;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --surface: #101010;
+  --surface-2: #161616;
+  --accent: #ffffff;
+  --accent-bright: #ffffff;
+  --accent-contrast: #0a0a0a;
+  --button-bg: #ffffff;
+  --button-fg: #0a0a0a;
+  --glow: rgba(255, 255, 255, 0.1);
+  --shiny-highlight: #ffffff;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Manrope', Arial, sans-serif;
+}
+button, input, textarea { font: inherit; }
+::selection { background: var(--accent); color: var(--accent-contrast); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
