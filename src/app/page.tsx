@@ -124,9 +124,9 @@ export default function Home() {
             animationType="rotate"
             timeScale={0.25}
             glow={1.15}
-            scale={4}
-            height={4.2}
-            baseWidth={6}
+            scale={2.6}
+            height={3.4}
+            baseWidth={4.8}
             noise={0.02}
             resolution={0.5}
             interactive={false}

@@ -444,6 +444,10 @@
   .emailButton { flex: 1; white-space: normal; text-align: left; }
 }
 
+@media (max-width: 900px), (pointer: coarse) {
+  .heroPrism { display: none; }
+}
+
 @media (hover: none), (pointer: coarse) {
   .cursorLayer { display: none; }
 }
