@@ -182,8 +182,8 @@ export default function Home() {
             columns={2}
             minCardWidth={330}
             gap={18}
-            radius={320}
-            softness={0.55}
+            radius={560}
+            softness={0.6}
             damping={0.4}
             aspectRatio="16 / 10"
             cardRadius={18}
