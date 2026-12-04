@@ -53,6 +53,21 @@
   pointer-events: none;
 }
 
+.heroPrism {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.cursorLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
 .heroFoot {
   position: relative;
   z-index: 1;
@@ -262,6 +277,9 @@
 
 .footer {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(640px, 92svh, 1040px);
   overflow: hidden;
   border-top: 1px solid var(--line);
 }
@@ -276,9 +294,13 @@
 .footerInner {
   position: relative;
   z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
   width: min(1160px, calc(100% - 3rem));
   margin: 0 auto;
-  padding: 6rem 0 2rem;
+  padding: 8.5rem 0 2.75rem;
 }
 
 .contactPanel {
@@ -403,6 +425,7 @@
   .blogLink > span { grid-column: 1 / -1; }
   .textLink { margin-left: 0; }
   .footerInner { padding: 4.5rem 0 2rem; }
+  .footer { min-height: 82svh; }
   .contactPanel { border-radius: 20px; }
   .footer h2 { margin-bottom: 2.5rem; }
   .contactRow { flex-direction: column; align-items: flex-start; }
@@ -420,4 +443,8 @@
 
   .emailItem { width: 100%; }
   .emailButton { flex: 1; white-space: normal; text-align: left; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursorLayer { display: none; }
 }

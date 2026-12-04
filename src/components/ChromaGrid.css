@@ -208,3 +208,25 @@ a.chroma-card:focus-visible {
   transition-duration: 0.3s;
 }
 
+/* Touch devices have no hover, so show every card in full color. */
+@media (hover: none), (pointer: coarse) {
+  .chroma-mono {
+    filter: none;
+  }
+
+  .chroma-wash,
+  .chroma-color,
+  .chroma-card-glow {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .chroma-color { opacity: 1; }
+  .chroma-wash { opacity: calc(var(--chroma-glow) * 0.45); }
+  .chroma-card-glow { opacity: calc(var(--chroma-border) * 0.6); }
+
+  .chroma-grid[data-reveal='card'] .chroma-color { opacity: 1; }
+  .chroma-grid[data-reveal='card'] .chroma-wash { opacity: calc(var(--chroma-glow) * 0.45); }
+  .chroma-grid[data-reveal='card'] .chroma-card-glow { opacity: calc(var(--chroma-border) * 0.6); }
+}
+

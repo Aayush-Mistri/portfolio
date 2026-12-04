@@ -8,6 +8,8 @@ import FluidGlass from "../components/FluidGlass";
 import GooeyNav from "../components/GooeyNav";
 import ChromaGrid from "../components/ChromaGrid";
 import LaserFlow from "../components/LaserFlow";
+import Prism from "../components/Prism";
+import GhostCursor from "../components/GhostCursor";
 import ShinyText from "../components/ShinyText";
 import Reveal from "../components/Reveal";
 
@@ -117,6 +119,21 @@ export default function Home() {
       </div>
 
       <header className={styles.hero} id="top">
+        <div className={styles.heroPrism} aria-hidden="true">
+          <Prism
+            animationType="rotate"
+            colors={["#ffffff", "#dbe2ee", "#9aa6ba"]}
+            timeScale={0.25}
+            glow={1.15}
+            scale={4}
+            height={4.2}
+            baseWidth={6}
+            saturation={0.4}
+            noise={0.02}
+            resolution={0.5}
+            interactive={false}
+          />
+        </div>
         <div className={styles.heroGlass}>
           <FluidGlass
             text={"Aayush\nMistri"}
@@ -269,6 +286,19 @@ export default function Home() {
           <p className={styles.copyright}>© {new Date().getFullYear()} Aayush Mistri</p>
         </div>
       </footer>
+
+      <div className={styles.cursorLayer} aria-hidden="true">
+        <GhostCursor
+          color="#e6eaf2"
+          size={52}
+          trailLength={40}
+          inertia={0.45}
+          turbulence={0.5}
+          drift={0.25}
+          bloomStrength={0.55}
+          grainIntensity={0.04}
+        />
+      </div>
     </main>
   );
 }
