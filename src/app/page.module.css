@@ -7,114 +7,60 @@
 
 /* ── Navigation ───────────────────────────────────────────── */
 
-.nav {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  width: 100%;
-  border-bottom: 1px solid var(--line);
-  background: rgba(10, 10, 10, 0.72);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-}
-
-.navInner {
-  width: min(1160px, calc(100% - 3rem));
-  height: 4.5rem;
-  margin: 0 auto;
+.navDock {
+  position: fixed;
+  top: 1.1rem;
+  left: 50%;
+  z-index: 50;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
+  justify-content: center;
+  width: min(100%, calc(100% - 2rem));
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 
-.wordmark {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  color: var(--fg);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.mark {
-  display: grid;
-  place-items: center;
-  width: 1.8rem;
-  height: 1.8rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  font-size: 0.56rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-}
-
-.navLinks {
-  display: flex;
-  gap: 1.6rem;
-  margin-left: auto;
-}
-
-.navLinks a {
-  color: var(--muted);
-  font-size: 0.78rem;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.navLinks a:hover {
-  color: var(--fg);
-}
-
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.85rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--fg);
-  font-size: 0.68rem;
-  letter-spacing: 0.03em;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.status:hover {
-  border-color: var(--line-strong);
-  background: rgba(255, 255, 255, 0.04);
-}
-
-.statusDot {
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  background: var(--fg);
-  animation: statusPulse 2.6s ease-out infinite;
-}
-
-@keyframes statusPulse {
-  0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.45); }
-  70% { box-shadow: 0 0 0 6px rgba(255, 255, 255, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+.navDock > * {
+  pointer-events: auto;
 }
 
 /* ── Hero ─────────────────────────────────────────────────── */
 
-.hero,
-.section,
-.footer {
-  width: min(1160px, calc(100% - 3rem));
-  margin: 0 auto;
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100svh;
+  padding: 0 0 2.75rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
 }
 
-.hero {
-  padding: 2.25rem 0 5.5rem;
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 0;
+  height: 34%;
+  background: linear-gradient(to top, rgba(10, 10, 10, 0.94), transparent);
+  pointer-events: none;
+}
+
+.heroGlass {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.heroFoot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  width: min(1160px, calc(100% - 3rem));
+  margin: 0 auto;
 }
 
 .heroMeta {
@@ -128,39 +74,15 @@
   text-transform: uppercase;
 }
 
-.heroStage {
-  position: relative;
-  height: clamp(24rem, 62vh, 38rem);
-  margin: 1.1rem 0 2.25rem;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background:
-    radial-gradient(ellipse at 50% 118%, rgba(255, 255, 255, 0.09), transparent 62%);
-}
-
-.heroStage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 5.5rem 5.5rem;
-  -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 12%, transparent 76%);
-  mask-image: radial-gradient(ellipse at 50% 45%, #000 12%, transparent 76%);
-}
-
-.heroFoot {
+.heroRow {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 2rem;
-  max-width: 900px;
 }
 
-.heroFoot p {
-  max-width: 34rem;
+.heroRow p {
+  max-width: 32rem;
   color: var(--muted);
   font-size: 1.05rem;
   line-height: 1.6;
@@ -201,6 +123,12 @@
 
 /* ── Sections ─────────────────────────────────────────────── */
 
+.section,
+.footer {
+  width: min(1160px, calc(100% - 3rem));
+  margin: 0 auto;
+}
+
 .section {
   padding: 7.5rem 0;
   border-top: 1px solid var(--line);
@@ -239,10 +167,8 @@
   max-width: 31rem;
 }
 
-.projectsGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+.workGrid {
+  width: 100%;
 }
 
 /* ── About ────────────────────────────────────────────────── */
@@ -416,32 +342,29 @@
 /* ── Responsive ───────────────────────────────────────────── */
 
 @media (max-width: 900px) {
-  .status { display: none; }
+  .heroRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 @media (max-width: 720px) {
-  .navInner,
-  .hero,
   .section,
   .footer {
     width: min(1120px, calc(100% - 2rem));
   }
 
-  .navInner { height: 4rem; }
-  .navLinks { gap: 1rem; }
-  .wordmarkText { display: none; }
+  .navDock { top: 0.8rem; }
 
-  .hero { padding: 1.75rem 0 3.5rem; }
+  .hero { padding-bottom: 2rem; }
   .heroMeta { font-size: 0.6rem; letter-spacing: 0.1em; }
-  .heroStage { height: clamp(20rem, 54vh, 30rem); margin: 0.9rem 0 1.75rem; }
-  .heroFoot { flex-direction: column; align-items: flex-start; }
-  .heroFoot p { font-size: 1rem; }
+  .heroRow { gap: 1.5rem; }
+  .heroRow p { font-size: 1rem; }
 
   .section { padding: 5rem 0; }
   .sectionHeading { display: block; }
   .sectionHeading .eyebrow { margin-bottom: 1rem; }
   .sectionHeading h2 { margin-bottom: 1.2rem; }
-  .projectsGrid { grid-template-columns: 1fr; }
   .aboutContent,
   .blogs { margin-left: 0; }
   .aboutContent { grid-template-columns: 1fr; gap: 2rem; }
@@ -455,11 +378,5 @@
 }
 
 @media (max-width: 480px) {
-  .navInner { gap: 1rem; }
-  .navLinks { gap: 0.85rem; }
-  .navLinks a { font-size: 0.72rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .statusDot { animation: none; }
+  .heroMeta span:last-child { display: none; }
 }

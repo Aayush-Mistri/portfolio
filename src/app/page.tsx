@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import styles from "./page.module.css";
-import ProjectCard from "../components/ProjectCard";
 import FluidGlass from "../components/FluidGlass";
+import GooeyNav from "../components/GooeyNav";
+import ChromaGrid from "../components/ChromaGrid";
 import ShinyText from "../components/ShinyText";
 import Reveal from "../components/Reveal";
 
@@ -61,6 +62,23 @@ const projects = [
 const GithubIcon = () => <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5a10.4 10.4 0 0 0-8 0C5 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>;
 const LinkedinIcon = () => <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7H10v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>;
 
+const navItems = [
+  { label: "Home", href: "#top" },
+  { label: "Work", href: "#work" },
+  { label: "About", href: "#about" },
+  { label: "Writing", href: "#journal" },
+  { label: "Contact", href: "#contact" },
+];
+
+const workItems = projects.map((project) => ({
+  image: project.imageSrc,
+  title: project.title,
+  subtitle: project.tags.slice(0, 2).join(" · "),
+  accent: "#ffffff",
+  url: project.liveLink ?? project.githubLink,
+  alt: `${project.title} project preview`,
+}));
+
 export default function Home() {
   const [copied, setCopied] = useState<string | null>(null);
   const [blogs, setBlogs] = useState<BlogPreviewData[]>([]);
@@ -80,49 +98,51 @@ export default function Home() {
 
   return (
     <main className={styles.page}>
-      <nav className={styles.nav} aria-label="Primary navigation">
-        <div className={styles.navInner}>
-          <a href="#top" className={styles.wordmark}>
-            <span className={styles.mark} aria-hidden="true">AM</span>
-            <span className={styles.wordmarkText}>Aayush Mistri</span>
-          </a>
-          <div className={styles.navLinks}>
-            <a href="#work">Work</a>
-            <a href="#about">About</a>
-            <a href="#journal">Writing</a>
-            <a href="#contact">Contact</a>
-          </div>
-          <a href="#contact" className={styles.status}>
-            <span className={styles.statusDot} aria-hidden="true" />
-            Available for work
-          </a>
-        </div>
-      </nav>
+      <div className={styles.navDock}>
+        <GooeyNav
+          items={navItems}
+          initialActiveIndex={0}
+          color="#ffffff"
+          activeTextColor="#0a0a0a"
+          size="md"
+          frame
+          animationTime={620}
+          particleCount={16}
+          spread={62}
+          gooeyness={0.55}
+          wobble={0.5}
+        />
+      </div>
 
       <header className={styles.hero} id="top">
-        <div className={styles.heroMeta}>
-          <span>AI Engineer / Backend Developer</span>
-          <span>Ahmedabad, IN</span>
-        </div>
-        <div className={styles.heroStage}>
+        <div className={styles.heroGlass}>
           <FluidGlass
-            text="Look closer."
+            text="Aayush Mistri"
             shape="lens"
-            size={220}
+            size={420}
+            position={[0.5, 0.44]}
             refraction={0.95}
             dispersion={0.4}
+            shadow={0.55}
+            elevation={0.5}
             interaction="follow"
-            smoothness={0.3}
+            smoothness={0.35}
           />
         </div>
         <div className={styles.heroFoot}>
-          <p>
-            I turn ambitious AI ideas into reliable products — from the systems underneath to the
-            experience on top.
-          </p>
-          <a className={styles.primaryButton} href="#work">
-            Explore selected work <ArrowDownRight size={18} />
-          </a>
+          <div className={styles.heroMeta}>
+            <span>AI Engineer / Backend Developer</span>
+            <span>Ahmedabad, IN</span>
+          </div>
+          <div className={styles.heroRow}>
+            <p>
+              I turn ambitious AI ideas into reliable products — from the systems underneath to the
+              experience on top.
+            </p>
+            <a className={styles.primaryButton} href="#work">
+              Explore selected work <ArrowDownRight size={18} />
+            </a>
+          </div>
         </div>
       </header>
 
@@ -133,12 +153,21 @@ export default function Home() {
             <h2>Projects made to be used.</h2>
           </div>
         </Reveal>
-        <div className={styles.projectsGrid}>
-          {projects.map((project, index) => (
-            <Reveal key={project.title} delay={(index % 2) * 0.08}>
-              <ProjectCard index={String(index + 1).padStart(2, "0")} {...project} />
-            </Reveal>
-          ))}
+        <div className={styles.workGrid}>
+          <ChromaGrid
+            items={workItems}
+            columns={3}
+            minCardWidth={230}
+            gap={14}
+            radius={320}
+            softness={0.55}
+            damping={0.4}
+            aspectRatio="16 / 11"
+            cardRadius={18}
+            dim={0.35}
+            glow={0.35}
+            borderGlow={0.85}
+          />
         </div>
       </section>
 
