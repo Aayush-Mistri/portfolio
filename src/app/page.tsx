@@ -122,13 +122,11 @@ export default function Home() {
         <div className={styles.heroPrism} aria-hidden="true">
           <Prism
             animationType="rotate"
-            colors={["#ffffff", "#dbe2ee", "#9aa6ba"]}
             timeScale={0.25}
             glow={1.15}
             scale={4}
             height={4.2}
             baseWidth={6}
-            saturation={0.4}
             noise={0.02}
             resolution={0.5}
             interactive={false}
@@ -239,8 +237,8 @@ export default function Home() {
           <LaserFlow
             surfaceRef={contactRef}
             beamPosition={0.42}
-            color="#e8edf7"
-            intensity={1.6}
+            color="#cfe0ff"
+            intensity={1.9}
             beamWidth={1.6}
             flare={1.7}
             spread={1.6}
