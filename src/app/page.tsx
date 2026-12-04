@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import styles from "./page.module.css";
 import FluidGlass from "../components/FluidGlass";
 import GooeyNav from "../components/GooeyNav";
 import ChromaGrid from "../components/ChromaGrid";
+import LaserFlow from "../components/LaserFlow";
 import ShinyText from "../components/ShinyText";
 import Reveal from "../components/Reveal";
 
@@ -82,6 +83,7 @@ const workItems = projects.map((project) => ({
 export default function Home() {
   const [copied, setCopied] = useState<string | null>(null);
   const [blogs, setBlogs] = useState<BlogPreviewData[]>([]);
+  const contactRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     fetch("/api/blogs")
@@ -117,9 +119,12 @@ export default function Home() {
       <header className={styles.hero} id="top">
         <div className={styles.heroGlass}>
           <FluidGlass
-            text="Aayush Mistri"
+            text={"Aayush\nMistri"}
+            align="left"
+            textColor="#e4e8f0"
+            fontWeight={800}
             shape="lens"
-            size={420}
+            size={440}
             position={[0.5, 0.44]}
             refraction={0.95}
             dispersion={0.4}
@@ -213,38 +218,56 @@ export default function Home() {
       </section>
 
       <footer className={styles.footer} id="contact">
-        <Reveal>
-          <p className={styles.eyebrow}><ShinyText text="GET IN TOUCH" speed={6} /></p>
-          <h2>Let’s make something <em>worth using.</em></h2>
-        </Reveal>
-        <Reveal delay={0.12}>
-          <div className={styles.contactRow}>
-            <div className={styles.emailButtons}>
-              {["aayushhmistri@gmail.com", "aayushkmistri@proton.me"].map((email) => (
-                <div key={email} className={styles.emailItem}>
-                  <button onClick={() => copyEmail(email)} className={styles.emailButton}>
-                    <Mail size={17} /> {copied === email ? "Email copied" : email} {copied === email ? <Check size={17} /> : <Copy size={16} />}
-                  </button>
-                  <a
-                    className={styles.emailExternal}
-                    href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&body=${encodeURIComponent("you are hired!")}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`Open Gmail compose for ${email}`}
-                    title="Open Gmail compose"
-                  >
-                    <ArrowUpRight size={17} />
-                  </a>
+        <div className={styles.laserStage} aria-hidden="true">
+          <LaserFlow
+            surfaceRef={contactRef}
+            beamPosition={0.42}
+            color="#e8edf7"
+            intensity={1.6}
+            beamWidth={1.6}
+            flare={1.7}
+            spread={1.6}
+            spill={1.1}
+            fog={0.28}
+            dust={1.5}
+          />
+        </div>
+        <div className={styles.footerInner}>
+          <div className={styles.contactPanel} ref={contactRef}>
+            <Reveal>
+              <p className={styles.eyebrow}><ShinyText text="GET IN TOUCH" speed={6} /></p>
+              <h2>Let’s make something <em>worth using.</em></h2>
+            </Reveal>
+            <Reveal delay={0.12}>
+              <div className={styles.contactRow}>
+                <div className={styles.emailButtons}>
+                  {["aayushhmistri@gmail.com", "aayushkmistri@proton.me"].map((email) => (
+                    <div key={email} className={styles.emailItem}>
+                      <button onClick={() => copyEmail(email)} className={styles.emailButton}>
+                        <Mail size={17} /> {copied === email ? "Email copied" : email} {copied === email ? <Check size={17} /> : <Copy size={16} />}
+                      </button>
+                      <a
+                        className={styles.emailExternal}
+                        href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&body=${encodeURIComponent("you are hired!")}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Open Gmail compose for ${email}`}
+                        title="Open Gmail compose"
+                      >
+                        <ArrowUpRight size={17} />
+                      </a>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-            <div className={styles.socials}>
-              <a href="https://github.com/Aayush-Mistri" target="_blank" rel="noreferrer"><GithubIcon /> GitHub</a>
-              <a href="https://linkedin.com/in/aayush-mistri-9ba79334a" target="_blank" rel="noreferrer"><LinkedinIcon /> LinkedIn</a>
-            </div>
+                <div className={styles.socials}>
+                  <a href="https://github.com/Aayush-Mistri" target="_blank" rel="noreferrer"><GithubIcon /> GitHub</a>
+                  <a href="https://linkedin.com/in/aayush-mistri-9ba79334a" target="_blank" rel="noreferrer"><LinkedinIcon /> LinkedIn</a>
+                </div>
+              </div>
+            </Reveal>
           </div>
-        </Reveal>
-        <p className={styles.copyright}>© {new Date().getFullYear()} Aayush Mistri</p>
+          <p className={styles.copyright}>© {new Date().getFullYear()} Aayush Mistri</p>
+        </div>
       </footer>
     </main>
   );

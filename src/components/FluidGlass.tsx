@@ -551,6 +551,7 @@ const toMatrix = ([x, y, z, w]: number[]): number[] => [
 interface FluidGlassProps {
   text?: string;
   textColor?: string;
+  align?: 'center' | 'left';
   fontFamily?: string;
   fontWeight?: number;
   fontSize?: number;
@@ -586,6 +587,7 @@ interface FluidGlassProps {
 const FluidGlass = ({
   text = 'Look closer.',
   textColor,
+  align = 'center',
   fontFamily,
   fontWeight = 600,
   fontSize,
@@ -627,6 +629,7 @@ const FluidGlass = ({
   const settings = {
     text: String(text ?? ''),
     textColor,
+    align: align === 'left' ? 'left' : 'center',
     fontFamily,
     fontWeight,
     fontSize,
@@ -819,7 +822,7 @@ const FluidGlass = ({
       const fill = s.textColor || computed.color || '#ffffff';
       const width = canvas.width;
       const height = canvas.height;
-      const key = [s.text, family, fill, s.fontWeight, s.fontSize, width, height].join('|');
+      const key = [s.text, family, fill, s.fontWeight, s.fontSize, s.align, width, height].join('|');
       if (key === textState.key) return;
       const ctx = textCanvas.getContext('2d');
       if (!ctx) return;
@@ -839,7 +842,7 @@ const FluidGlass = ({
         }
         ctx.font = font(px);
         ctx.fillStyle = fill;
-        ctx.textAlign = 'center';
+        ctx.textAlign = s.align as CanvasTextAlign;
         ctx.textBaseline = 'alphabetic';
         if ('letterSpacing' in ctx) ctx.letterSpacing = `${-0.03 * px}px`;
         const metrics = ctx.measureText('Hg');
@@ -847,9 +850,10 @@ const FluidGlass = ({
         const descent = metrics.actualBoundingBoxDescent || px * 0.2;
         const lineHeight = px * 1.02;
         const total = lineHeight * (lines.length - 1) + ascent + descent;
+        const lineX = s.align === 'left' ? width * 0.08 : width / 2;
         let y = (height - total) / 2 + ascent;
         lines.forEach(line => {
-          ctx.fillText(line, width / 2, y);
+          ctx.fillText(line, lineX, y);
           y += lineHeight;
         });
       }
