@@ -85,7 +85,16 @@ const workItems = projects.map((project) => ({
 export default function Home() {
   const [copied, setCopied] = useState<string | null>(null);
   const [blogs, setBlogs] = useState<BlogPreviewData[]>([]);
+  const [compact, setCompact] = useState(false);
   const contactRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 900px), (pointer: coarse)");
+    const sync = () => setCompact(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
 
   useEffect(() => {
     fetch("/api/blogs")
@@ -124,9 +133,9 @@ export default function Home() {
             animationType="rotate"
             timeScale={0.25}
             glow={1.15}
-            scale={2.6}
-            height={3.4}
-            baseWidth={4.8}
+            scale={4}
+            height={4.2}
+            baseWidth={6}
             noise={0.02}
             resolution={0.5}
             interactive={false}
@@ -139,7 +148,8 @@ export default function Home() {
             textColor="#e4e8f0"
             fontWeight={800}
             shape="lens"
-            size={440}
+            size={320}
+            showGlass={!compact}
             position={[0.5, 0.44]}
             refraction={0.95}
             dispersion={0.4}

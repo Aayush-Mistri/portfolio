@@ -561,6 +561,7 @@ interface FluidGlassProps {
   shape?: string;
   shapes?: string[];
   size?: number;
+  showGlass?: boolean;
   refraction?: number;
   dispersion?: number;
   reflection?: number;
@@ -597,6 +598,7 @@ const FluidGlass = ({
   shape = 'torus',
   shapes,
   size = 260,
+  showGlass = true,
   refraction = 1,
   dispersion = 0.35,
   reflection = 1,
@@ -639,6 +641,7 @@ const FluidGlass = ({
     shape: SHAPES.includes(shape) ? shape : 'torus',
     cycle: cycle.length ? cycle : SHAPES,
     size: Math.max(16, size),
+    showGlass,
     ior: 1 + 0.5 * clamp(refraction, 0, 2),
     dispersion: clamp(dispersion, 0, 1),
     reflection: clamp(reflection, 0, 2),
@@ -1034,6 +1037,21 @@ const FluidGlass = ({
       }
       skipped = 0;
       const s = settingsRef.current;
+      if (!s.showGlass) {
+        const plain = request('content');
+        if (ready(plain)) {
+          gl.viewport(0, 0, canvas.width, canvas.height);
+          gl.clearColor(0, 0, 0, 0);
+          gl.clear(gl.COLOR_BUFFER_BIT);
+          gl.useProgram(plain.program);
+          gl.bindVertexArray(vao);
+          bindContent(plain.uniforms!, s);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        } else if (visible && pageVisible) {
+          raf = requestAnimationFrame(frame);
+        }
+        return;
+      }
       const dt = clamp((now - last) / 1000 || 0, 0, 0.05);
       last = Math.max(last, now);
       time += dt;
