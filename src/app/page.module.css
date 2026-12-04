@@ -355,11 +355,11 @@
 
   .navDock { top: 0.8rem; }
   .navDock :global(.gooey-nav) {
-    --gn-font: 13px;
-    --gn-x: 14px;
-    --gn-y: 9px;
-    --gn-pad: 6px;
-    --gn-gap: 3px;
+    --gn-font: 15px;
+    --gn-x: 18px;
+    --gn-y: 10px;
+    --gn-pad: 7px;
+    --gn-gap: 4px;
   }
 
   .hero { padding-bottom: 2rem; }
@@ -385,9 +385,11 @@
   .heroMeta span:last-child { display: none; }
 
   .navDock :global(.gooey-nav) {
-    --gn-font: 12px;
-    --gn-x: 11px;
-    --gn-y: 8px;
+    --gn-font: 14px;
+    --gn-x: 13px;
+    --gn-y: 9px;
+    --gn-pad: 6px;
+    --gn-gap: 3px;
   }
 
   .emailItem { width: 100%; }
