@@ -16,7 +16,7 @@ import Reveal from "../components/Reveal";
 const projects = [
   {
     title: "R2R",
-    imageSrc: "/r2r.png",
+    imageSrc: "/r2r.webp",
     description: "A personal finance tracker that stays out of your way — accounts, budgets and trends kept current, behind a password and a PIN.",
     tags: ["React 19", "Express", "MongoDB", "PWA"],
     liveLink: "https://r2r.aayushmistri.space",
@@ -24,7 +24,7 @@ const projects = [
   },
   {
     title: "Celestial AI",
-    imageSrc: "/celestial.png",
+    imageSrc: "/celestial.webp",
     description: "An AI product built to make complex work feel focused, useful, and effortless.",
     tags: ["AI", "LLMs", "TypeScript"],
     liveLink: "https://celestial.aayushmistri.space",
@@ -32,7 +32,7 @@ const projects = [
   },
   {
     title: "AI Interviewer",
-    imageSrc: "/interviewer.png",
+    imageSrc: "/interviewer.webp",
     description: "A voice-first interviewing platform with dynamic context, tailored questions, and automated evaluation.",
     tags: ["React", "TypeScript", "Voice AI"],
     liveLink: "https://interviewer.aayushmistri.space/",
@@ -40,7 +40,7 @@ const projects = [
   },
   {
     title: "Cohort",
-    imageSrc: "/cohort.png",
+    imageSrc: "/cohort.webp",
     description: "A full-stack community platform with events, scheduled messaging, stories, and Indian-language AI translation.",
     tags: ["React", "Node.js", "MongoDB"],
     liveLink: "https://cohort.aayushmistri.space",
@@ -114,7 +114,7 @@ export default function Home() {
             height={4.2}
             baseWidth={6}
             noise={0.02}
-            resolution={0.5}
+            resolution={0.42}
             interactive={false}
           />
         </div>
@@ -134,6 +134,7 @@ export default function Home() {
             elevation={0.5}
             interaction="follow"
             smoothness={0.35}
+            maxDevicePixelRatio={1.25}
           />
         </div>
         <div className={styles.heroFoot}>
@@ -208,6 +209,7 @@ export default function Home() {
               speed={0.35}
               silk={0.3}
               grainAmount={0.05}
+              dpr={0.75}
               contrast={0.9}
               saturation={0}
               interactive={false}
@@ -225,6 +227,7 @@ export default function Home() {
               spill={1.1}
               fog={0.28}
               dust={1.5}
+              dpr={0.85}
             />
           )}
         </div>
@@ -276,6 +279,8 @@ export default function Home() {
           drift={0.25}
           bloomStrength={0.55}
           grainIntensity={0.04}
+          maxDevicePixelRatio={1}
+          targetPixels={350000}
         />
       </div>
     </main>

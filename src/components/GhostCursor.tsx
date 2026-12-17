@@ -501,10 +501,13 @@ const GhostCursor = ({
     const parent = container?.parentElement;
     if (!container || !canvas || !parent) return;
 
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const coarsePointer = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+    if (reduced || coarsePointer) return;
+
     const previousPosition = parent.style.position;
     const reposition = getComputedStyle(parent).position === 'static';
     if (reposition) parent.style.position = 'relative';
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const gl = canvas.getContext('webgl2', {
       alpha: true,
@@ -999,7 +1002,7 @@ const GhostCursor = ({
         if (!canvas.isConnected && !gl.isContextLost()) gl.getExtension('WEBGL_lose_context')?.loseContext();
       }, 0);
     };
-  }, [generation]);
+  }, [generation, touch]);
 
   const blend = mixBlendMode ?? (light ? 'normal' : 'screen');
 
