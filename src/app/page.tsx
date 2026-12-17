@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Check, Copy, Mail } from "lucide-react";
+import Link from "next/link";
 import styles from "./page.module.css";
 import FluidGlass from "../components/FluidGlass";
 import GooeyNav from "../components/GooeyNav";
@@ -55,6 +56,7 @@ const navItems = [
   { label: "Home", href: "#top" },
   { label: "Work", href: "#work" },
   { label: "About", href: "#about" },
+  { label: "Writing", href: "#writing" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -195,6 +197,34 @@ export default function Home() {
               <div><span>LOCATION</span><p>Ahmedabad, India</p></div>
             </div>
           </div>
+        </Reveal>
+      </section>
+
+      <section className={`${styles.section} ${styles.writing}`} id="writing">
+        <Reveal>
+          <div className={styles.sectionHeading}>
+            <p className={styles.eyebrow}><ShinyText text="WRITING" speed={6} /></p>
+            <h2>Research and ideas.</h2>
+          </div>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <Link className={styles.writingCard} href="/writing/a2a-payments">
+            <div className={styles.writingCover}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/a2a-payments-cover.webp"
+                alt="Abstract sphere formed from a field of dots"
+                loading="lazy"
+              />
+            </div>
+            <div className={styles.writingTitle}>
+              <span className={styles.writingTag}>RESEARCH PAPER</span>
+              <h3>Paying Without Humans: Design and Simulation of Agent-to-Agent Payments</h3>
+              <p className={styles.writingDescription}>Artificial intelligence agents can perform tasks and purchase services on behalf of users. However, most existing payment systems require direct human approval.</p>
+              <time className={styles.writingDate} dateTime="2026-12-17">17 December 2026</time>
+              <ArrowDownRight size={22} aria-hidden="true" />
+            </div>
+          </Link>
         </Reveal>
       </section>
 
